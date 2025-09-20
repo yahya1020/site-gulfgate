@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lookbook - ModaÉlégance</title>
+    <link rel="icon" type="image/png" href="image/lilogo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lookbook.css"> <!-- Nouveau fichier CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    <header>
+        <!-- Le même header que sur les autres pages pour la cohérence -->
+        <nav class="header-nav">
+            <a href="index.html" class="logo">
+                <img src="image/remove.png" alt="ModaÉlégance Logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="lookbook.html">Lookbook</a></li>
+                <li><a href="index.html#products-section">Produits</a></li>
+                <li><a href="index.html#about">À Propos</a></li>
+                <li><a href="index.html#footer">Contact</a></li>
+            </ul>
+            <div class="header-actions">
+                <button class="cart-icon" onclick="toggleCart()">
+                    🛒<span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu mobile" aria-expanded="false" aria-controls="mobileNav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+        <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+            <ul>
+                <li><a href="index.html" onclick="closeMobileNav()">Accueil</a></li>
+                <li><a href="lookbook.html" onclick="closeMobileNav()">Lookbook</a></li>
+                <li><a href="index.html#products-section" onclick="closeMobileNav()">Produits</a></li>
+                <li><a href="index.html#about" onclick="closeMobileNav()">À Propos</a></li>
+                <li><a href="index.html#footer" onclick="closeMobileNav()">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="lookbook-gallery">
+            <h1 class="section-title">Notre Lookbook</h1>
+            <p class="lookbook-intro">Inspirez-vous de nos dernières collections et composez votre style unique.</p>
+
+            <div class="lookbook-grid">
+                <!-- Item 1 -->
+                <div class="lookbook-item">
+                    <img src="image/catalogue/produit 1.jpg" alt="Look Élégance Urbaine">
+                    <div class="lookbook-overlay">
+                        <h3>Élégance Urbaine</h3>
+                        <a href="product.php?id=1" class="btn-view-look">Voir le look</a>
+                    </div>
+                </div>
+                <!-- Item 2 (plus grand) -->
+                <div class="lookbook-item tall">
+                    <img src="image/catalogue/produit 2.jpg" alt="Look Douceur Pastel">
+                    <div class="lookbook-overlay">
+                        <h3>Douceur Pastel</h3>
+                        <a href="product.php?id=2" class="btn-view-look">Voir le look</a>
+                    </div>
+                </div>
+                <!-- Item 3 -->
+                <div class="lookbook-item">
+                    <img src="image/catalogue/produit 3.jpg" alt="Look Soirée Chic">
+                    <div class="lookbook-overlay">
+                        <h3>Soirée Chic</h3>
+                        <a href="product.php?id=3" class="btn-view-look">Voir le look</a>
+                    </div>
+                </div>
+                <!-- Item 4 -->
+                <div class="lookbook-item">
+                    <img src="image/catalogue/produit 4.jpg" alt="Look Bohème">
+                    <div class="lookbook-overlay">
+                        <h3>Esprit Bohème</h3>
+                        <a href="product.php?id=4" class="btn-view-look">Voir le look</a>
+                    </div>
+                </div>
+                <!-- Item 5 -->
+                <div class="lookbook-item">
+                    <img src="https://images.unsplash.com/photo-1611426221311-91d1b95b663a?auto=format&fit=crop&w=800&q=80" alt="Look Minimaliste">
+                    <div class="lookbook-overlay">
+                        <h3>Pureté Minimaliste</h3>
+                        <a href="product.php?id=5" class="btn-view-look">Voir le look</a>
+                    </div>
+                </div>
+                <!-- Item 6 (plus grand) -->
+                <div class="lookbook-item tall">
+                    <img src="https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=800&q=80" alt="Look Douceur Pastel">
+                    <div class="lookbook-overlay">
+                        <h3>Douceur Pastel</h3>
+                        <a href="product.php?id=2" class="btn-view-look">Voir le look</a>
+                    </div>
+                </div>
+                <!-- Item 7 (plus large) -->
+                <div class="lookbook-item wide">
+                    <img src="https://images.unsplash.com/photo-1572804013427-4d7ca7268217?auto=format&fit=crop&w=1200&q=80" alt="Look Casual">
+                    <div class="lookbook-overlay">
+                        <h3>Détente Casual</h3>
+                        <a href="product.php?id=6" class="btn-view-look">Voir le look</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Les modals sont nécessaires pour que le panier fonctionne -->
+    <div id="cartModal" class="cart-modal" style="display:none;"></div>
+    <div id="paymentModal" class="cart-modal" style="display:none;"></div>
+
+    <!-- Le même footer que sur les autres pages -->
+    <footer id="footer">
+      <div class="footer-container">
+        <div class="footer-col footer-logo-col"><img src="image/remove.png" alt="ModaÉlégance Logo" class="footer-logo"><p class="footer-baseline">L'élégance à votre portée.<br>Collections exclusives et service client dévoué.</p></div>
+        <div class="footer-col footer-links">
+          <h4>Liens utiles</h4>
+          <ul>
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="lookbook.html">Lookbook</a></li>
+            <li><a href="index.html#products-section">Produits</a></li>
+            <li><a href="index.html#about">À propos</a></li>
+            <li><a href="index.html#footer">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Nous Contacter</h4>
+          <p><i class="fas fa-map-marker-alt"></i> Votre Adresse, Ville</p>
+          <p><i class="fas fa-phone"></i> +XX XXX XXX XX</p>
+          <p><i class="fas fa-envelope"></i> contact@modaelegance.com</p>
+          <a href="https://share.google/7eFAbx4rGvofuRab7" target="_blank" class="footer-map-link">
+            <i class="fas fa-map-marked-alt"></i> Voir sur la carte
+          </a>
+        </div>
+        <div class="footer-col footer-socials"><h4>Suivez-nous</h4><div><a href="#"><i class="fab fa-facebook-f"></i></a><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div>
+      </div>
+      <div class="footer-bottom">&copy; 2025 ModaÉlégance. Tous droits réservés.</div>
+    </footer>
+    <script src="java.js"></script>
+    <button id="backToTop" title="Retour en haut" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+</body>
+</html>
